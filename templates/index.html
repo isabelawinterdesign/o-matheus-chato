@@ -1,14 +1,112 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Galo</title>
+<meta charset="UTF-8">
+<title>Área secreta</title>
+
+<style>
+body {
+    text-align: center;
+    margin-top: 100px;
+    font-family: Arial;
+    background-color: black;
+    color: white;
+    transition: 0.5s;
+    overflow: hidden;
+}
+
+.acertou {
+    background-color: darkgreen;
+}
+
+.erro {
+    animation: tremer 0.3s;
+}
+
+@keyframes tremer {
+    0% { transform: translate(2px, 2px); }
+    25% { transform: translate(-2px, -2px); }
+    50% { transform: translate(2px, -2px); }
+    75% { transform: translate(-2px, 2px); }
+    100% { transform: translate(0, 0); }
+}
+
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+/* MENSAGEM GIGANTE */
+.mensagem-grande {
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    font-weight: bold;
+    color: yellow;
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translate(-50%, -80%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* CONFETE */
+.confete {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    top: 0;
+    animation: cair 3s linear infinite;
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+
 </head>
-<body style="text-align: center; margin-top: 100px; font-family: Arial; background-color: black; color: white;">
 
-    <h1>O Matheus é chato</h1>
+<body class="{% if acertou %}acertou{% elif mensagem %}erro{% endif %}">
 
+<h1>Área secreta 😏</h1>
+
+<form method="POST">
+    <input type="password" name="senha" placeholder="Digite a senha" style="padding:10px; width:300px;">
+    <br><br>
+    <button>Entrar</button>
+</form>
+
+<p style="font-size:20px;">
+    {{ mensagem }}
+</p>
+
+{% if mostrar_imagem %}
     <img src="{{ url_for('static', filename='galo.png') }}" width="200">
+
+    <!-- MENSAGEM GIGANTE -->
+    <div class="mensagem-grande">
+        VOCÊ ME AMA MESMO 😍
+    </div>
+
+    <!-- CONFETES -->
+    <script>
+        for (let i = 0; i < 100; i++) {
+            let confete = document.createElement("div");
+            confete.className = "confete";
+            confete.style.left = Math.random() * 100 + "vw";
+            confete.style.backgroundColor = ["red","yellow","blue","green","pink"][Math.floor(Math.random()*5)];
+            confete.style.animationDuration = (Math.random() * 2 + 2) + "s";
+            document.body.appendChild(confete);
+        }
+    </script>
+
+{% endif %}
 
 </body>
 </html>
